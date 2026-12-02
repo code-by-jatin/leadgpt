@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+backend/.env
+frontend/.env
+node_modules/
+frontend/.next/
+coverage/
+*.pem
+*.key
+task_assets/demo_prospects.csv
+task_assets/LeadGPT_Full_Stack_Assignment.pdf

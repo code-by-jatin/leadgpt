@@ -1,0 +1,10 @@
+{
+  "name": "leadgpt-outreach",
+  "private": true,
+  "scripts": {
+    "dev": "docker compose up --build",
+    "stop": "docker compose down",
+    "frontend": "npm --prefix frontend run dev",
+    "backend": "npm --prefix backend run dev"
+  }
+}
