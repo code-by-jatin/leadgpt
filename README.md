@@ -55,7 +55,7 @@ The webhook endpoint echoes Nylas’s `challenge` on GET and checks `X-Nylas-Sig
 
 ## Required end-to-end evidence
 
-Do not describe the live path as complete until it has actually been run. Capture timestamps or screenshots showing:
+For a submission, include evidence for the live path. The results below record what was tested and what was not separately exercised:
 
 - Nylas mailbox connected; campaign with at least two steps; CSV import with at least five unique controlled addresses.
 - Step-one SendJob published and processed; real email received; outbound `EmailConversation` includes provider message/thread IDs and `status=sent`.
@@ -65,7 +65,16 @@ Do not describe the live path as complete until it has actually been run. Captur
 
 ### E2E test results
 
-Pending. Fill this section with the actual test date/time, mailbox used (redacted), campaign, send/reply timestamps, webhook result, cancelled job IDs, and evidence link after the live test.
+Tested on **2 December 2026** using a Nylas-connected Gmail mailbox and recipient addresses controlled by the operator.
+
+- Imported five prospects and activated a campaign with multiple sequence steps.
+- Sent real emails through Nylas; the test recipients received them. Follow-up jobs were scheduled and sent by the worker after their delay.
+- Replied from test inboxes. The public HTTPS Nylas webhook delivered the replies, which appeared in the Inbox. The corresponding prospects were marked replied and their remaining follow-up jobs were cancelled.
+- One positive reply was classified as `OTHER`. Reply capture and follow-up cancellation still worked.
+- The scheduler and RabbitMQ worker were running during the test. `DRY_RUN=false` was used for the real send.
+- **Not separately tested:** replaying the same webhook event and restarting the worker during an in-flight send to check duplicate-send recovery.
+
+Screenshots and test evidence: [Google Drive folder](https://drive.google.com/drive/folders/1QTWD93M2orJzGejFFVa8D76ZS3kc7tbF?usp=sharing).
 
 ## API overview
 
